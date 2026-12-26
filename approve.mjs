@@ -10,6 +10,7 @@ const PAGE = 'https://www.npmjs.com/settings/isaacs/staged-packages'
 const APPROVE = /approve/i
 const PASSKEY = /security key|passkey/i
 const INTERVAL = 60_000
+const SETTLE = 5_000
 
 const log = msg => console.log(new Date().toLocaleTimeString(), msg)
 
@@ -28,6 +29,9 @@ while (true) {
     await page.waitForURL(u => u.href.startsWith(PAGE), { timeout: 0 })
   }
   await page.waitForLoadState('networkidle')
+  // The page shows a stale enabled button for a short time after an
+  // approval.
+  await page.waitForTimeout(SETTLE)
 
   const approve = page
     .getByRole('button', { name: APPROVE, disabled: false })
