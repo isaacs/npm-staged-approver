@@ -18,7 +18,7 @@ const log = msg => console.log(new Date().toLocaleTimeString(), msg)
 // folder keeps the npm login between runs.
 const browser = await chromium.launchPersistentContext(
   new URL('.chrome-profile', import.meta.url).pathname,
-  { channel: 'chrome', headless: false, viewport: null },
+  { channel: 'chrome', chromiumSandbox: true, headless: false, viewport: null },
 )
 const page = browser.pages()[0] ?? (await browser.newPage())
 await page.goto(PAGE)
