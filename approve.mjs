@@ -23,6 +23,7 @@ const browser = await chromium.launchPersistentContext(
 const page = browser.pages()[0] ?? (await browser.newPage())
 await page.goto(PAGE)
 
+let approved = false
 while (true) {
   if (!page.url().startsWith(PAGE)) {
     log(`on ${page.url()}, log in to continue`)
@@ -40,6 +41,7 @@ while (true) {
   if (await approve.count()) {
     log('clicking approve')
     await approve.click()
+    approved = true
     const passkey = page.getByRole('button', { name: PASSKEY }).first()
     // npm can skip the passkey step soon after a previous one.
     if (await passkey.waitFor({ timeout: 10_000 }).then(() => true, () => false)) {
@@ -51,6 +53,9 @@ while (true) {
     } else {
       log('no passkey button')
     }
+  } else if (approved) {
+    log('no enabled approve button left, done')
+    break
   } else {
     log('no enabled approve button')
     await page.waitForTimeout(INTERVAL)
@@ -58,3 +63,5 @@ while (true) {
 
   await page.goto(PAGE)
 }
+
+await browser.close()
