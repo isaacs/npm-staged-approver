@@ -5,8 +5,30 @@
 
 import { chromium } from 'playwright'
 
+import { spawnSync } from 'node:child_process'
+
+const whoami = async () => {
+  const result = spawnSync('bash', ['-c', 'npm whoami'], { encoding: 'utf8' })
+  // die like the whoami if it fails
+  const { status, signal } = result
+  if (status || signal !== null) {
+    process.stderr.write(result.stderr)
+    process.stdout.write(result.stdout)
+    console.error({ status, signal })
+    if (status) {
+      process.exit(status)
+    } else if (signal) {
+      process.kill(process.pid, signal)
+      await new Promise(() => setTimeout(() => process.exit(1), 500))
+    }
+  }
+  return result.stdout.trim()
+}
+
 // Edit these if npmjs.com changes its layout.
-const PAGE = 'https://www.npmjs.com/settings/isaacs/staged-packages'
+const PAGE = `https://www.npmjs.com/settings/${
+  await whoami()
+}/staged-packages`
 const APPROVE = /approve/i
 const PASSKEY = /security key|passkey/i
 const INTERVAL = 60_000
