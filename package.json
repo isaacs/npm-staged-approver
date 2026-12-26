@@ -6,7 +6,8 @@
     "npm-staged-approver": "approve.mjs"
   },
   "scripts": {
-    "start": "node approve.mjs"
+    "start": "node approve.mjs",
+    "postversion": "git push origin --follow-tags"
   },
   "keywords": [],
   "type": "module",
