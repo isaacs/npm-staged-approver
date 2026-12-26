@@ -1,0 +1,14 @@
+{
+  "name": "npm-staged-approver",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "node approve.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}
