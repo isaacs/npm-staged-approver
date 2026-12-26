@@ -1,7 +1,10 @@
 {
   "name": "npm-staged-approver",
   "version": "1.0.0",
-  "description": "",
+  "description": "semi-automate the MFA human approval of npm publishes",
+  "bin": {
+    "npm-staged-approver": "approve.mjs"
+  },
   "scripts": {
     "start": "node approve.mjs"
   },
